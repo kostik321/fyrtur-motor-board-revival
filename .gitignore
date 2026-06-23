@@ -1,0 +1,4 @@
+# flashing run log (machine-local)
+firmware/flash_progress.txt
+*.tmp
+.DS_Store

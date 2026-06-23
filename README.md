@@ -1,0 +1,94 @@
+# FYRTUR Shtora — IKEA Fyrtur motor board replacement & flashing
+
+A ready-to-use bundle to **order a new motor control board** for IKEA **Fyrtur** /
+**Kadrilj** roller blinds and **flash** it. The weak point of these blinds is not
+the motor or the mechanics — it's the motor control PCB, which tends to fail over
+time. This repo lets you revive the blind instead of throwing it away.
+
+> ⚠️ This project is **not affiliated with IKEA**. It is a hobby repair project.
+> All attribution is in [CREDITS.md](CREDITS.md). Licenses are in [licenses/](licenses/).
+
+---
+
+## What's inside
+
+```
+fyrtur-shtora/
+├── order/                              ← files to order boards from JLCPCB
+│   ├── fyrtur-rev3-gerber.zip          ← Gerbers (daanvdl, rev3) — upload to JLCPCB
+│   ├── ikea-fyrtur-motor-board_DAAN.pdf← schematic (daanvdl)
+│   ├── bom-reference.txt               ← original value-only BOM (daanvdl)
+│   ├── fyrtur-rev3-jlcpcb-bom.csv      ← our PCBA BOM (designators + LCSC #)
+│   ├── fyrtur-rev3-jlcpcb-cpl-top.csv  ← our CPL (centroid/rotation, top side)
+│   └── placement-review-notes.md       ← MUST-check items before ordering
+├── firmware/
+│   ├── custom/                         ← mjuhanne custom firmware (MIT, "silent" mode)
+│   ├── FLASHING-GUIDE.md               ← how to flash (ST-Link V2 + SWD)
+│   └── flash_fyrtur.sh                 ← probe→erase→write→readback-md5 script
+├── licenses/                           ← original license/notice texts of each author
+└── CREDITS.md                          ← all repositories of the board & firmware authors
+```
+
+---
+
+## 1. Ordering the boards at JLCPCB
+
+Verified on JLCPCB (batch of 30, 2026). Flow:
+
+1. **PCB:** upload `order/fyrtur-rev3-gerber.zip`.
+   - Thickness **1.6 mm**, finish **HASL** (sufficient) or **ENIG** (better heat
+     tolerance for hand soldering).
+2. **PCBA (optional, assembly):**
+   - BOM → `order/fyrtur-rev3-jlcpcb-bom.csv`
+   - CPL → `order/fyrtur-rev3-jlcpcb-cpl-top.csv`
+3. **Verify every item** from
+   [`order/placement-review-notes.md`](order/placement-review-notes.md) in the
+   JLCPCB placement preview — polarity of `D1/D2/D3/E1/E2`, rotations of
+   `IC1…IC10`, Hall sensors `IC8/IC9`, current shunt `R15`, motor connector `J4`.
+
+> ⚠️ **Important BOM correction:** `D1/D3` are **SOD-323** (`1N4148WS`, LCSC `C2128`),
+> **not** SOD-123. SOD-123 physically does not fit the land pattern (2.31 mm pad
+> pitch measured from the Gerbers). This is already fixed in our `*-bom.csv`.
+
+> ℹ️ **The CPL/BOM are reconstructed** from daanvdl's public Gerbers (the original
+> EDA pick-and-place export is not in the source). So the JLCPCB placement preview
+> is mandatory. `R1` and `J4` intentionally require manual review (see notes).
+
+---
+
+## 2. Flashing
+
+A fresh JLCPCB board comes **blank** (clean STM32F030K6T6, no read-out protection)
+— no BOOT0 "hacking" needed. ST-Link V2 over SWD is enough. Full guide:
+[`firmware/FLASHING-GUIDE.md`](firmware/FLASHING-GUIDE.md), script:
+[`firmware/flash_fyrtur.sh`](firmware/flash_fyrtur.sh).
+
+### Original (factory) IKEA firmware
+Makes the board behave 1:1 like the factory one. We **do not host it here** (it is
+IKEA's proprietary code) — get it from the board author's repository:
+
+➡️ **https://github.com/daanvdl/fyrtur-motor-board-pcb/blob/main/Firmware/original-fyrtur-fw.bin**
+(raw: `https://github.com/daanvdl/fyrtur-motor-board-pcb/raw/main/Firmware/original-fyrtur-fw.bin`)
+— md5 `0fc775b9669094a5b2c7eb66a2a70b4b`.
+
+### Custom firmware (silent operation, speed control)
+[`firmware/custom/`](firmware/custom/) contains **mjuhanne** builds (MIT) that make
+the blind nearly silent and add speed control. Recommended:
+`fyrtur-0.87-sleep-3RPM.bin`. Full version history and source code live in the
+author's repository: **https://github.com/mjuhanne/fyrtur-motor-board**.
+
+---
+
+## Licensing & authorship (short)
+
+This is a bundle from several sources, each with its own terms — details in
+[CREDITS.md](CREDITS.md):
+
+| Part | Author | License |
+|---|---|---|
+| Gerbers, schematic, original firmware | [**daanvdl**](https://github.com/daanvdl/fyrtur-motor-board-pcb) | OSHW — "reuse with credit" |
+| Custom firmware | [**mjuhanne**](https://github.com/mjuhanne/fyrtur-motor-board) | MIT © 2020 Marko Juhanne |
+| BOM/CPL/notes, guide, script | this repo | MIT |
+
+The original IKEA firmware is **IKEA's proprietary property**, not redistributed
+here — only a link to where the board's author already published it.

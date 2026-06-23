@@ -1,0 +1,46 @@
+# Placement review notes
+
+## Known source gap
+
+The public repository does not include the original EDA project or an official
+pick-and-place export. `fyrtur-rev3-jlcpcb-cpl-top.csv` is reconstructed from
+the Gerber SMD-mask pad centers and silkscreen labels, then normalized into
+JLCPCB's common centroid CSV shape.
+
+## Items that need human preview confirmation
+
+- `R1` appears in `bom.txt`, but I could not match a distinct top-side two-pad
+  footprint for it from the public top SMD-mask/silkscreen overlay. Keep it in
+  the BOM for source-CAD review, but do not trust the draft CPL as the final
+  authority for `R1`.
+- `J4` is intentionally kept out of the CPL. The public Gerbers show the motor
+  connector area, but without the original CAD export the exact part orientation
+  and cable exit are too easy to get wrong. Confirm the selected PH 2.0 mm
+  connector before adding it to an SMT order.
+- `E1` and `E2` are polarized electrolytics. Confirm the positive pad and can
+  diameter before assembly.
+- `D1` and `D3` are switching diodes. Confirm cathode stripe direction.
+- `IC8` and `IC9` are Hall sensors. Confirm their face/orientation against the
+  motor magnet geometry, not only the SOT-23 pinout.
+- `IC3` and `IC4` use the BOM's `IRF5851/FDC6327C` alternate note. The draft
+  BOM selects stocked `FDC6327C`; confirm the electrical ratings against the
+  motor load before ordering.
+- `R15` is the motor-current shunt. Confirm the selected 0.2 ohm part's power
+  rating and 2512 footprint in the JLC preview.
+
+## Suggested JLCPCB flow
+
+1. Upload `Gerber/fyrtur-rev3-gerber.zip`.
+2. Use `Assembly/fyrtur-rev3-jlcpcb-bom.csv` as the BOM.
+3. Use `Assembly/fyrtur-rev3-jlcpcb-cpl-top.csv` as the top-side CPL.
+4. Review every highlighted rotation and footprint in the placement preview.
+5. If any JLC substitution changes package, voltage rating, current rating, or
+   connector orientation, update both CSV files before ordering.
+
+## Quick consistency checks performed
+
+- The BOM contains all designators listed in `bom.txt`.
+- The CPL covers top-side SMT parts visible in the public top SMD-mask Gerber,
+  excluding `IO1`, `J4`, and unresolved `R1`.
+- Candidate LCSC numbers were chosen from a public JLC/LCSC catalog lookup with
+  positive stock at the time of drafting.
