@@ -1,5 +1,13 @@
 # Placement review notes
 
+## Verified working with J4 and E1 unpopulated
+
+Our boards were assembled and confirmed fully functional with two parts left
+**unpopulated** because JLCPCB did not stock them: `J4` (motor connector) and `E1`
+(47 µF / 16 V electrolytic). Solder them yourself if you want a 100% complete board,
+but the board runs without them being placed at assembly time. `R1` is NOT in this
+list — it should be populated.
+
 ## Cost warning: extended / out-of-stock parts
 
 Several components in `fyrtur-rev3-jlcpcb-bom.csv` are not stocked in JLCPCB's
