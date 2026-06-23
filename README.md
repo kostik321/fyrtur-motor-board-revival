@@ -8,6 +8,14 @@ time. This repo lets you revive the blind instead of throwing it away.
 > ⚠️ This project is **not affiliated with IKEA**. It is a hobby repair project.
 > All attribution is in [CREDITS.md](CREDITS.md). Licenses are in [licenses/](licenses/).
 
+## ✅ Status: verified working (with 2 parts unpopulated)
+
+The boards arrived **fully assembled** (JLCPCB PCBA) and have been **tested in real
+hardware** — flashed, installed, and confirmed **fully functional**, even with **two
+components left unpopulated** (parts that JLCPCB did not have in stock). This is not a
+theoretical design: the order files in this repository produced working, drop-in
+replacement motor boards.
+
 ---
 
 ## What's inside
