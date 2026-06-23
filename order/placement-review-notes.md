@@ -1,5 +1,14 @@
 # Placement review notes
 
+## Cost warning: extended / out-of-stock parts
+
+Several components in `fyrtur-rev3-jlcpcb-bom.csv` are not stocked in JLCPCB's
+standard/preferred parts library (they are "extended" parts), and some were out
+of stock at order time. JLCPCB charges a per-part setup fee for extended parts in
+addition to the higher component price, so ordering a **fully assembled** board
+raises the cost significantly. Cheapest path: order the **bare PCB** (Gerbers
+only) and hand-solder the parts yourself, or self-source the special components.
+
 ## Known source gap
 
 The public repository does not include the original EDA project or an official

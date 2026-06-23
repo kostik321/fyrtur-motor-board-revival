@@ -54,6 +54,15 @@ Verified on JLCPCB (batch of 30, 2026). Flow:
 > EDA pick-and-place export is not in the source). So the JLCPCB placement preview
 > is mandatory. `R1` and `J4` intentionally require manual review (see notes).
 
+> 💰 **Cost note — assembled (PCBA) vs bare PCB.** Several components in this BOM are
+> **not** in JLCPCB's standard/preferred parts library (they are "extended" parts) or
+> were **out of stock** at order time. Having JLCPCB assemble those parts adds a
+> per-part **setup fee** on top of a higher component price, so a **fully assembled**
+> board gets **significantly more expensive**. If you want to keep the cost down,
+> order the **bare PCB (Gerbers only)** and either hand-solder the parts yourself or
+> source the special components separately. Pick full PCBA only if the price for the
+> extended parts is acceptable to you.
+
 ---
 
 ## 2. Flashing
