@@ -4,9 +4,9 @@
 
 Our boards were assembled and confirmed fully functional with two parts left
 **unpopulated** because JLCPCB did not stock them: `J4` (motor connector) and `E1`
-(47 µF / 16 V electrolytic). Solder them yourself if you want a 100% complete board,
-but the board runs without them being placed at assembly time. `R1` is NOT in this
-list — it should be populated.
+(47 µF / 16 V electrolytic). **You must hand-solder these two parts yourself** after
+receiving the boards — order them separately. `R1` is NOT in this list — it should be
+populated by the assembler.
 
 ## Cost warning: extended / out-of-stock parts
 

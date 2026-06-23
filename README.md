@@ -13,9 +13,9 @@ time. This repo lets you revive the blind instead of throwing it away.
 The boards arrived **fully assembled** (JLCPCB PCBA) and have been **tested in real
 hardware** — flashed, installed, and confirmed **fully functional**, even with **two
 components left unpopulated**: **`J4`** (motor connector) and **`E1`** (47 µF / 16 V
-electrolytic) — parts that JLCPCB did not have in stock. This is not a theoretical
-design: the order files in this repository produced working, drop-in replacement
-motor boards.
+electrolytic) — parts that JLCPCB did not have in stock. **You must hand-solder these
+two parts yourself** after receiving the boards. This is not a theoretical design:
+the order files in this repository produced working, drop-in replacement motor boards.
 
 ---
 
