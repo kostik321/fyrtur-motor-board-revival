@@ -8,7 +8,25 @@ time. This repo lets you revive the blind instead of throwing it away.
 > ⚠️ This project is **not affiliated with IKEA**. It is a hobby repair project.
 > All attribution is in [CREDITS.md](CREDITS.md). Licenses are in [licenses/](licenses/).
 
-## ✅ Status: verified working (2 parts unpopulated: J4, E1)
+## 🛑 Known problem: fast battery drain — please do NOT order boards yet
+
+Boards built from the order files in this repository **work, but drain the battery
+much faster than an original IKEA board**: about **8–10 % per day**, versus roughly
+0.2 % per day on a healthy blind. The battery lasts one to two weeks instead of months.
+
+- **Suspected cause (not confirmed yet):** `IC7` (`BC847BPN`) and `IC2` (`BC847BS`)
+  in our BOM are plain transistor pairs without built-in base resistors.
+- **Fix under test:** `IC7` → `PUMD3`, `IC2` → `PUMH11` (same SOT-363 footprint,
+  pin-for-pin). Both parts were replaced on one installed blind on **12 Dec 2026**;
+  the blind works, and we are now watching the battery level over the next weeks.
+- **Until the result is in, the BOM here is unchanged and still has the suspect
+  parts.** If you order now, expect to rework `IC7` and `IC2` by hand later.
+
+Discussion and measurements:
+[daanvdl/fyrtur-motor-board-pcb issue #6](https://github.com/daanvdl/fyrtur-motor-board-pcb/issues/6).
+This section will be updated, and the BOM corrected, once the test is conclusive.
+
+## Status: boards work (2 parts unpopulated: J4, E1), battery drain under investigation
 
 The boards arrived **fully assembled** (JLCPCB PCBA) and have been **tested in real
 hardware** — flashed, installed, and confirmed **fully functional**, even with **two
