@@ -14,8 +14,8 @@ Boards built from the **original** order files of this repository work, but drai
 battery much faster than an original IKEA board: about **8–10 % per day**, versus roughly
 0.2 % per day on a healthy blind.
 
-- **Suspected cause:** `IC7` (`BC847BPN`) and `IC2` (`BC847BS`) in the old BOM are plain
-  transistor pairs without built-in base resistors.
+- **Suspected cause:** the parts at `IC7` and `IC2` in the old BOM (before 15 Dec 2026)
+  were plain transistor pairs without built-in base resistors.
 - **Fix:** `IC7` → `PUMD3` (LCSC C193527), `IC2` → `PUMH11` (LCSC C135827). Same SOT-363
   footprint, pin-for-pin, same orientation — the placement file is unchanged.
 - **The BOM in `order/` now contains the new parts** (changed on 15 Dec 2026).
@@ -26,6 +26,9 @@ battery much faster than an original IKEA board: about **8–10 % per day**, ver
   with the parts above.
 - A board assembled by JLCPCB directly from the new BOM has **not been ordered or tested
   yet** — only the hand-reworked board has. Order at your own risk until the test is done.
+
+Note: the schematic PDF in `order/` is the unmodified upstream drawing and still shows the
+old part names at `IC2` and `IC7` — the BOM is what counts.
 
 Discussion and measurements:
 [daanvdl/fyrtur-motor-board-pcb issue #6](https://github.com/daanvdl/fyrtur-motor-board-pcb/issues/6).
