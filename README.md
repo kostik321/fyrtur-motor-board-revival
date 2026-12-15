@@ -88,7 +88,8 @@ Verified on JLCPCB (batch of 30, 2026). Flow:
 
 > ℹ️ **The CPL/BOM are reconstructed** from daanvdl's public Gerbers (the original
 > EDA pick-and-place export is not in the source). So the JLCPCB placement preview
-> is mandatory. `R1` and `J4` intentionally require manual review (see notes).
+> is mandatory. `IO1`, `J4` and `R1` are not in the JLCPCB files: `IO1` and `J4` are
+> hand-soldered, `R1` is not populated (see notes).
 
 > 💰 **Cost note — assembled (PCBA) vs bare PCB.** Several components in this BOM are
 > **not** in JLCPCB's standard/preferred parts library (they are "extended" parts) or
