@@ -7,15 +7,13 @@ Comment,Designator,Footprint,LCSC Part #,Manufacturer Part,Assembly Note
 1N4148WS,"D1,D3",SOD-323,C2128,1N4148WS,SOD-323 land confirmed from Gerber (2.31mm pad pitch); SOD-123 (C81598) does NOT fit. Verify cathode stripe in JLC preview
 SMBJ18CA,D2,SMB/DO-214AA,C19077574,SMBJ18CA,TVS diode; verify polarity/orientation in preview even though bidirectional
 HT7333-1,IC1,SOT-89,C7434186,HT7333-1-MS,3.3 V LDO candidate
-PUMH11,IC2,SOT-363,C135827,"PUMH11,115",Dual NPN with built-in base resistors
+PUMH11,IC2,TSSOP-6,C135827,"PUMH11,115",Dual NPN with built-in base resistors
 FDC6327C,"IC3,IC4",SOT-23-6,C5182064,FDC6327C,Chosen stocked alternate for BOM note IRF5851/FDC6327C
 STM32F030K6Tx,IC5,LQFP-32(7x7),C46830,STM32F030K6T6,Verify firmware flashing/programming workflow
-PUMD3,IC7,SOT-363,C193527,"PUMD3,115",NPN/PNP pair with built-in base resistors
+PUMD3,IC7,TSSOP-6,C193527,"PUMD3,115",NPN/PNP pair with built-in base resistors
 SS360S,"IC8,IC9",SOT-23,C111924,SS360ST,Hall-effect sensor candidate; verify magnetic orientation
 LM321,IC10,SOT-23-5,C668208,LM321MF,Op-amp candidate
-1x5 2.54mm header,IO1,Through-hole,,,"Hand-solder/DNP by default; no SMT CPL row"
-JST PH 2P,J4,"connector/manual review",C295747,"S2B-PH-SM4-TB(LF)(SN)",Candidate connector only; keep out of CPL until original placement/cable exit is confirmed
-1k,"R1,R2,R18,R19",0603,C21190,0603WAF1001T5E,1% 0603 resistor candidate; R1 placement needs source-CAD review
+1k,"R2,R18,R19",0603,C21190,0603WAF1001T5E,1% 0603 resistor candidate
 10R,R3,0603,C2906983,FRC0603F10R0TS,0603 resistor candidate
 2k7,"R4,R5,R6",0603,C114612,RC0603FR-072K7L,0603 resistor candidate
 47k,R10,0603,C25819,0603WAF4702T5E,1% 0603 resistor candidate

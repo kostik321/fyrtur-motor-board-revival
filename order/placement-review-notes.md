@@ -61,3 +61,12 @@ JLCPCB's common centroid CSV shape.
   excluding `IO1`, `J4`, and unresolved `R1`.
 - Candidate LCSC numbers were chosen from a public JLC/LCSC catalog lookup with
   positive stock at the time of drafting.
+
+## 15 Dec 2026: parts not placed by JLCPCB removed from the BOM file
+
+`IO1`, `J4` and `R1` have no row in the CPL, so JLCPCB never assembled them and only
+showed an error dialog on upload. They are no longer listed in
+`fyrtur-rev3-jlcpcb-bom.csv`; the full part list is still in `bom-reference.txt`.
+`J4` (JST PH 2P, e.g. LCSC C295747) and the `IO1` header are hand-soldered.
+The footprint name of `IC2`/`IC7` in the BOM is `TSSOP-6` (JLCPCB name for SOT-363),
+so the parts are selected automatically.
