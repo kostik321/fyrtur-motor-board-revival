@@ -17,7 +17,9 @@ battery much faster than an original IKEA board: about **8–10 % per day**, ver
 - **Suspected cause:** the parts at `IC7` and `IC2` in the old BOM (before 15 Dec 2026)
   were plain transistor pairs without built-in base resistors.
 - **Fix:** `IC7` → `PUMD3` (LCSC C193527), `IC2` → `PUMH11` (LCSC C135827). Same SOT-363
-  footprint, pin-for-pin, same orientation — the placement file is unchanged.
+  footprint, pin-for-pin. In the placement file `IC2` is now 180° instead of 90° (the JLCPCB
+  library footprint of PUMH11 is turned 90° relative to the old part); `IC7` is unchanged.
+  Both were checked in the JLCPCB placement preview on 15 Dec 2026.
 - **The BOM in `order/` now contains the new parts** (changed on 15 Dec 2026).
 - **Test status:** both parts were replaced on one installed blind on 12 Dec 2026. After
   3 days the blind works normally and the battery shows no fast drain. This is still a
