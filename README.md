@@ -21,9 +21,21 @@ battery much faster than an original IKEA board: about **8–10 % per day**, ver
   library footprint of PUMH11 is turned 90° relative to the old part); `IC7` is unchanged.
   Both were checked in the JLCPCB placement preview on 15 Dec 2026.
 - **The BOM in `order/` now contains the new parts** (changed on 15 Dec 2026).
-- **Test status:** both parts were replaced on one installed blind on 12 Dec 2026. After
-  3 days the blind works normally and the battery shows no fast drain. This is still a
-  short test — the final result will be posted here and in the issue below.
+- **Test status (interim, 16 Dec 2026):** both parts were replaced on one installed blind on
+  12 Dec 2026. Four days later it is still at 8.3 V / 99 %, with no sign of the old fast
+  drain (at 8–10 % per day it would have lost roughly a third of the battery by now).
+  The blind works normally and is in everyday use.
+
+  | Date | Reworked blind | Reference blind (healthy) |
+  |---|---|---|
+  | 13 Dec | 8.3 V / 100 % | 7.2 V / 54 % |
+  | 14 Dec | 8.3 V / 99 % | 7.2 V / 54 % |
+  | 15 Dec | 8.3 V / 99 % | 7.2 V / 54 % |
+  | 16 Dec | 8.3 V / 99 % | 7.2 V / 54 % |
+
+  **Not a final result yet:** this is one blind, voltage is reported only in 0.1 V steps,
+  and a freshly charged battery can stay near 100 % for a few days. The next check is
+  planned for 19–20 Dec; the result will be posted here and in the issue below.
 - **If you already have boards built from the old BOM:** replace `IC7` and `IC2` by hand
   with the parts above.
 - A board assembled by JLCPCB directly from the new BOM has **not been ordered or tested
