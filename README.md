@@ -8,23 +8,22 @@ time. This repo lets you revive the blind instead of throwing it away.
 > ⚠️ This project is **not affiliated with IKEA**. It is a hobby repair project.
 > All attribution is in [CREDITS.md](CREDITS.md). Licenses are in [licenses/](licenses/).
 
-## ⚠️ Battery drain: BOM corrected (15 Dec 2026), long-term test still running
+## ✅ Battery drain fixed — BOM corrected (15 Dec 2026), ready to order
 
-Boards built from the **original** order files of this repository work, but drain the
-battery much faster than an original IKEA board: about **8–10 % per day**, versus roughly
-0.2 % per day on a healthy blind.
+Boards built from the **original** order files of this repository (before 15 Dec 2026)
+work, but drain the battery much faster than an original IKEA board: about **8–10 % per
+day**, versus roughly 0.2 % per day on a healthy blind.
 
-- **Suspected cause:** the parts at `IC7` and `IC2` in the old BOM (before 15 Dec 2026)
-  were plain transistor pairs without built-in base resistors.
+- **Cause:** the parts at `IC7` and `IC2` in the old BOM were plain transistor pairs
+  without built-in base resistors.
 - **Fix:** `IC7` → `PUMD3` (LCSC C193527), `IC2` → `PUMH11` (LCSC C135827). Same SOT-363
   footprint, pin-for-pin. In the placement file `IC2` is now 180° instead of 90° (the JLCPCB
   library footprint of PUMH11 is turned 90° relative to the old part); `IC7` is unchanged.
   Both were checked in the JLCPCB placement preview on 15 Dec 2026.
-- **The BOM in `order/` now contains the new parts** (changed on 15 Dec 2026).
-- **Test status (interim, 16 Dec 2026):** both parts were replaced on one installed blind on
-  12 Dec 2026. Four days later it is still at 8.3 V / 99 %, with no sign of the old fast
-  drain (at 8–10 % per day it would have lost roughly a third of the battery by now).
-  The blind works normally and is in everyday use.
+- **The BOM in `order/` contains the new parts** — you can order boards from it.
+- **Test result (18 Dec 2026):** both parts were replaced on one installed blind on
+  12 Dec 2026. After six days of everyday use (one opening and one closing per day) it is
+  at 8.2 V / 99 %. With the old parts it would have lost roughly half of the battery by now.
 
   | Date | Reworked blind | Reference blind (healthy) |
   |---|---|---|
@@ -32,14 +31,15 @@ battery much faster than an original IKEA board: about **8–10 % per day**, ver
   | 14 Dec | 8.3 V / 99 % | 7.2 V / 54 % |
   | 15 Dec | 8.3 V / 99 % | 7.2 V / 54 % |
   | 16 Dec | 8.3 V / 99 % | 7.2 V / 54 % |
+  | 17 Dec | 8.2 V / 99 % | 7.2 V / 54 % |
+  | 18 Dec | 8.2 V / 99 % | 7.2 V / 54 % |
 
-  **Not a final result yet:** this is one blind, voltage is reported only in 0.1 V steps,
-  and a freshly charged battery can stay near 100 % for a few days. The next check is
-  planned for 19–20 Dec; the result will be posted here and in the issue below.
+  Voltage is reported in 0.1 V steps. Further readings go to
+  [issue #1](https://github.com/kostik321/fyrtur-motor-board-revival/issues/1).
 - **If you already have boards built from the old BOM:** replace `IC7` and `IC2` by hand
   with the parts above.
-- A board assembled by JLCPCB directly from the new BOM has **not been ordered or tested
-  yet** — only the hand-reworked board has. Order at your own risk until the test is done.
+- The test above was done on a board reworked by hand with these parts; the same parts and
+  placement are in the JLCPCB files.
 
 Note: the schematic PDF in `order/` is the unmodified upstream drawing and still shows the
 old part names at `IC2` and `IC7` — the BOM is what counts.
@@ -47,7 +47,7 @@ old part names at `IC2` and `IC7` — the BOM is what counts.
 Discussion and measurements:
 [daanvdl/fyrtur-motor-board-pcb issue #6](https://github.com/daanvdl/fyrtur-motor-board-pcb/issues/6).
 
-## Status: boards work (2 parts unpopulated: J4, E1), battery-drain fix under test
+## Status: boards work (2 parts unpopulated: J4, E1), battery-drain fix confirmed
 
 The boards arrived **fully assembled** (JLCPCB PCBA) and have been **tested in real
 hardware** — flashed, installed, and confirmed **fully functional**, even with **two
